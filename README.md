@@ -1,49 +1,32 @@
-# latex2arxiv — Zed Extension
+# latex2arxiv — Zed (archived)
 
-MCP server extension that exposes [latex2arxiv](https://github.com/YuZh98/latex2arxiv) tools to Zed's Agent Panel.
+This repository held a Zed extension that launched the [latex2arxiv](https://github.com/YuZh98/latex2arxiv) MCP server. It was never published to Zed's extension registry: the extension did nothing that a custom context server does not already do, and a custom server reports a missing binary more clearly.
 
-## Tools provided
+**Use a custom context server instead.**
 
-- **validate_submission** — Run pre-flight checks on a LaTeX project
-- **clean_submission** — Produce an arXiv-ready zip from a LaTeX project
-
-## Prerequisites
-
-Install the `latex2arxiv` CLI with MCP support:
+Install the CLI with MCP support:
 
 ```bash
 pip install "latex2arxiv[mcp]"
 ```
 
-Verify the MCP server is available:
+Add to Zed's `settings.json` (`cmd-,` on macOS, `ctrl-,` on Linux):
 
-```bash
-latex2arxiv-mcp --help
+```json
+{
+  "context_servers": {
+    "latex2arxiv": {
+      "command": "latex2arxiv-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}
 ```
 
-## Installation
+The Agent Panel then has `validate_submission` and `clean_submission`.
 
-Search for "latex2arxiv" in Zed's Extensions panel and click Install.
-
-## Usage
-
-1. Open a workspace containing your LaTeX project
-2. Open the Agent Panel (⌘⇧A on macOS)
-3. Ask the agent to validate or clean your paper:
-   - "Validate my paper for arXiv submission"
-   - "Clean this project for arXiv"
-
-## Development
-
-```bash
-# Install Rust via rustup (required)
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-# Install as dev extension in Zed:
-# 1. Open Zed
-# 2. Command Palette → "zed: install dev extension"
-# 3. Select this directory
-```
+Per-editor setup for every other MCP client: [materials/mcp.md](https://github.com/YuZh98/latex2arxiv/blob/main/materials/mcp.md).
 
 ## License
 
